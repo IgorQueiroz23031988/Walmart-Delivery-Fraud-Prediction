@@ -210,40 +210,24 @@ Streamlit application to estimate delivery risk based on input attributes
 ## 📁 Project Structure
 
 ```bash
-├── datasets
-│   └── raw
+Walmart-Delivery-Fraud-Prediction/
 │
-├── documents
-│   └── Project Walmart.pdf
+├── README.md
 │
-├── fraud_risk_project_simulator_app
-│   ├── data
-│   │   └── df_final_risk_summary.csv
-│   ├── app.py
-│   └── requirements.txt
+├── notebooks/
+│   └── Walmart_Delivery_Fraud_Prediction.ipynb
 │
-├── images
-│   └── delivery_fraud_dimensions
+├── reports/
+│   ├── Walmart_Delivery_Fraud_Prediction.pdf
+│   └── Walmart_Delivery_Fraud_Prediction_Portfolio_Presentation.pdf
 │
-├── interactive_dashboard
-│   ├── datasets
-│   │   └── processed
-│   └── Walmart-Delivery-Fraud-Detection-Dashboard.pbix
+├── src/
+│   └── scripts/          (se houver scripts finais)
 │
-├── notebooks
-│   └── Walmart_Delivery_Fraud_Detection.ipynb
-│
-├── presentation
-│   └── Walmart - Fraud Risk Analysis in Delivery Operations.pptx
-│
-├── report
-│   └── Walmart_Delivery_Fraud_Detection_report.pdf
-│
-├── scripts
-│   └── Walmart_Delivery_Fraud_Detection.py
-│
-├── requirements.txt
-└── README.md
+└── images/
+    ├── project_overview.png
+    ├── model_comparison.png
+    └── feature_importance.png
 ```
 
 ---
@@ -256,3 +240,11 @@ Possible extensions include:
 - real-time monitoring dashboards
 - anomaly detection for driver behavior
 - integration with operational risk monitoring systems
+
+# 🔗 Related Project: Machine Learning Detection
+
+This project builds upon the previous Walmart Delivery Fraud Detection — Fraud Risk Score Framework project, where exploratory data analysis and a statistical risk prioritisation framework were developed.
+
+The current project evaluates Machine Learning as a complementary approach, comparing its predictive capability against the previously developed framework.
+
+Previous project: Walmart Delivery Fraud Detection
