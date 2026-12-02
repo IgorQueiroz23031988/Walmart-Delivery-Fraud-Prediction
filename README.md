@@ -252,8 +252,6 @@ Complete Python implementation of data preparation, feature engineering, EDA, sy
 
 ---
 
-# Project Structure
-
 ## 📁 Project Structure
 
 ```bash
