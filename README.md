@@ -3,51 +3,73 @@
 ![Status](https://img.shields.io/badge/Project-Completed-green)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-# 🚚 Walmart Delivery Fraud Risk Analysis
+# 🚚 Walmart Delivery Fraud Risk Prediction
 
-![Fraud Risk Analysis](images/Walmart%20-%20Fraud%20Risk%20Analysis%20in%20Delivery%20Operations.png)
+![Fraud Risk Analysis](images/Walmart%20-%20Deliery%20Risk%2Fraud%20in%20Prediction.png)
 
 ## 📌 Project Overview
 
-This project investigates operational risks related to **missing items in delivery orders**, focusing on identifying patterns that may indicate **fraud or operational failures**.
+This project evaluates whether Machine Learning algorithms can identify and predict fraud-related risk patterns in Walmart delivery operations, building upon a previously developed **Fraud Risk Score Framewor**k.
 
-The analysis combines **Exploratory Data Analysis (EDA)**, **Hypothesis Testing**, and a **Fraud Risk Score Framework** to detect high-risk operational scenarios and support decision-making.
+The previous project used Exploratory Data Analysis (EDA), Hypothesis Testing, and a statistical risk scoring methodology to identify and prioritise operational and financial risk.
+
+This follow-up project investigates whether Machine Learning can provide additional predictive capabilities by learning relationships and interactions between multiple features.
 
 ### 🔍 Final Solution Includes:
-- Full analytical report  
-- Executive presentation  
-- Interactive dashboard  
-- Fraud risk prediction simulator  
+- Comprehensive Machine Learning report 
+- Executive PowerPoint presentation
+- Feature engineering and synthetic target creation
+- Two Machine Learning modelling approaches
+- Target leakage analysis
+- Model evaluation and comparative analysis
+- Final recommendations and future directions
 
 ---
 
 ## 💼 Business Problem
 
-Delivery operations reported an increasing number of **missing items**, leading to operational complaints and **financial losses**.
+Walmart delivery operations have experienced missing items in orders marked as completed, resulting in customer dissatisfaction, operational issues, and financial losses.
 
-However, the dataset **does not contain fraud labels**, preventing traditional supervised fraud detection.
+The previous project addressed this problem by developing a **Fraud Risk Score Framework**, using statistical indicators and predefined weighting procedures to identify and prioritise higher-risk operational segments.
 
-### 🎯 Objective:
-Identify patterns of operational risk and potential fraud indicators across:
-- Orders  
-- Products  
-- Drivers  
-- Customers  
+However, the framework evaluates individual risk indicators through a structured scoring methodology and may not fully capture complex relationships and interactions between multiple variables.
+
+### 🎯 Why Machine Learning?
+
+While the Fraud Risk Score Framework provides a transparent and interpretable approach to risk prioritisation, Machine Learning offers a complementary approach.
+
+Machine Learning algorithms can learn relationships and interactions between multiple features, potentially identifying patterns that a predefined statistical scoring framework may not capture.
+
+### 🎯 Project Objective:
+
+Evaluate whether the available delivery data can support Machine Learning-based prediction of fraud-related risk patterns.
+
+The project focuses on:
+
+- Creating a suitable order-level dataset and engineered features.
+- Developing a synthetic target based on the existing risk criteria.
+- Evaluating different Machine Learning algorithms.
+- Investigating target leakage and its impact on model performance.
+- Comparing the predictive capability of Machine Learning with the existing Fraud Risk Score Framework.
 
 ---
 
 ## 🧩 Project Structure
 
-The analysis follows a structured analytics workflow:
+The project follows a structured Machine Learning workflow:
 
-1. Business Understanding  
-2. Data Understanding  
-3. Data Preparation  
-4. Exploratory Data Analysis  
-5. Hypothesis Testing  
-6. Fraud Risk Score Framework  
-7. Risk Insights  
-8. Business Recommendations  
+1.Business Understanding
+2.Data Understanding
+3.Solution Strategy
+4.Feature Engineering
+5.Synthetic Target Creation
+6.Exploratory Data Analysis
+7.ML Model A — Target Reproduction
+8.Target Leakage Analysis
+9.ML Model B — Predictive Assessment
+10.Feature Selection and Model Evaluation
+11.Comparative Analysis
+12.Final Recommendations
 
 ---
 
@@ -63,139 +85,164 @@ The dataset consists of the following tables:
 | Customers      | Customer characteristics             |
 | Products       | Product attributes                   |
 
+### 📊 Data Understanding
+
+The project uses the delivery dataset and previously developed risk information, combining order, product, customer, driver, and missing-item information.
+
+The data was consolidated into an **order-level dataset**, ensuring one record per order for the Machine Learning experiments.
+
+The preparation process included:
+
+- Data integration and merging.
+- Data cleaning and consistency checks.
+- Feature engineering and categorical transformations.
+- Integration of Fraud Risk Score and Risk Level information.
+
 ---
 
 ## 🔬 Methodology
 
 ### 📈 Exploratory Data Analysis (EDA)
 
-The EDA investigates operational patterns using:
-- Univariate analysis  
-- Bivariate analysis  
-- Hypothesis testing (H1–H12)
+The project builds upon the EDA conducted in the previous Fraud Risk Framework project.
 
-### 📊 Key Metrics:
+Additional analysis was performed to understand the modelling dataset and synthetic target through:
 
-| Metric                         | What it Measures              | Business Meaning |
-|--------------------------------|-------------------------------|------------------|
-| Missing Items Incidence Rate   | Frequency                     | % of orders with missing items |
-| Average Missing Items          | Severity                      | Number of items missing per order |
-| Weighted Missing Items Rate    | Operational Impact            | Missing items vs delivered items |
-| Average Revenue Loss           | Financial Severity            | Avg. revenue loss per order |
-| Weighted Revenue Loss Rate     | Financial Impact              | Revenue loss vs order value |
+- Univariate analysis
+- Bivariate analysis
+- Multivariate analysis
+- Categorical feature association and correlation analysis
 
-### 📊 Suporting Metrics (Proxy Metrics)
-- Total Renevue Loss
-- Total Missing Items
-
-### 🧭 Key Dimensions:
-- Delivery period  
-- Region  
-- Product category  
-- Customer profile  
-- Driver characteristics  
+The findings supported feature understanding, model preparation, and feature selection.
 
 ---
 
-## ⚠️ Fraud Risk Score Framework
+## ⚙️Feature Engineering
 
-Since no fraud labels are available, a **Fraud Risk Score** was developed to identify high-risk operational segments.
+New attributes were created from the original dataset to support Machine Learning, including:
 
-### 🔢 The score combines:
-- Missing item incidence  
-- Financial loss  
-- Operational anomalies  
+- Delivery time features (period, month, day of week).
+- Customer and driver age groups.
+- Driver identification attributes.
+- Trip volume categories.
+- Product price categories.
+- Product macro-categories.
+- Fraud Risk Score and Risk Level information.
 
-### 🚦 Risk Levels:
+### 🎯 Synthetic Target Creation
 
-| Score Range | Risk Level   |
+Since the original dataset did not contain confirmed fraud labels, a synthetic target variable (fraud_flag) was created using the existing risk criteria.
+
+An order was assigned:
+
+- Fraud Flag = 1: when both missing-item rate and revenue-loss rate exceeded their respective 90th-percentile thresholds.
+- Fraud Flag = 0: otherwise.
+
+The resulting target distribution was:
+
+| Target Class | Distribution |
 |------------|-------------|
-| 0 – 30     | Low Risk     |
-| 25 – 50    | Medium Risk  |
-| 50 – 75   | High Risk    |
-| 75 – 100   | Critical Risk    |
+| 0 | 93.46% |
+| 1 | 6.54%  |
+
+**Important:** The synthetic target is a proxy label based on predefined criteria. It does not represent confirmed fraudulent transactions. Therefore, the models evaluate the ability to reproduce or predict this synthetic classification, not verified fraud.
 
 ---
 
-## 🔍 Key Insights
+## 🤖 Machine Learning Models
 
-- High-value electronics generate the largest financial losses  
-- Supermarket items drive the highest frequency of missing items  
-- Drivers with multiple IDs show elevated operational risk  
-- Driver experience influences delivery performance
-- Higher risk in mornings /early week
-- Financial Impact Outweighs Incident Frequency Across Regions and Customers
+Two modelling approaches were developed to evaluate different aspects of the available data.
+
+**Model A — Target Reproduction**
+
+The first experiment evaluated how accurately Machine Learning algorithms could reproduce the synthetic target using the available feature set.
+
+The models achieved near-perfect performance.
+
+However, feature importance analysis revealed that several highly influential features were directly related to the criteria used to construct the target.
+
+This exposed **target leakage**, meaning that the high performance did not demonstrate reliable fraud prediction.
+
+**Conclusion:** Model A served as a diagnostic baseline to understand target reproducibility and identify leakage.
+
+**Model B — Predictive Assessment**
+
+The second experiment removed target-related and leakage-prone features to evaluate the predictive capability of the remaining feature set.
+
+Different algorithms were evaluated using cross-validation and performance metrics.
+
+The results showed substantially lower predictive performance compared with Model A.
+
+Random Forest provided the best overall balance, while SVM achieved the highest Recall but generated more false positives.
+
+**Conclusion:** Model B provided a more realistic assessment of predictive capability, but its results were not sufficient to support reliable operational fraud prediction.
+
+### 📊 Model Comparison
+
+| Approach                       | Main Purpose                     | Outcome                                             |
+|--------------------------------|----------------------------------|-----------------------------------------------------|
+| Fraud Risk Score Framework     | Statistical risk prioritisation  | Most actionable approach currently                  |
+| ML Model A                     | Synthetic target reproduction    | Near-perfect results affected by target leakage     |
+| ML Model B                     | Predictive capability assessment | Moderate discrimination and limited precision       |
+
+### 🔍 Key Findings
+
+- Model A achieved near-perfect performance but was affected by target leakage.
+- Removing leakage-prone features significantly reduced model performance.
+- Random Forest provided the best overall balance in Model B.
+- The available data did not demonstrate sufficient predictive capability for reliable fraud prediction.
+- The Fraud Risk Score Framework remains the most actionable approach for operational risk prioritisation.
 
 ---
 
-## 💡 Business Recommendations
+## 💡 Final Recommendations
 
-1. Protect High-Value Orders:
-- Enforce delivery confirmation (photo + verification)
-- Use tamper-proof packaging
+The **Fraud Risk Score Framework** remains the most practical solution for identifying and prioritising relatively high-risk operational segments using the available data.
 
-2. Strengthen Driver Identity Control
-- Flag multiple ID accounts
-- Implement identity verification
+Machine Learning provided valuable insights into the limitations of the dataset and the challenges of predicting the synthetic target.
 
-3.  Improve High-Volume Operations
-- Add picking validation
-- User automated order checks
-
-4. Develop Driver Performance Strategy
-- Train mid-experience drivers
-- Incentivize delivery accuracy
-
-5. Implement Risk Monitoring System
-- Track high-risk segments in real time
-- Monitor products, drivers, and time windows
+However, the current models should not be considered validated fraud detection solutions.
 
 ---
 
-# 🤖 Fraud Risk Simulator
+# 🚀 Future Improvements
 
-An interactive Streamlit application was developed to simulate delivery fraud risk.
+Possible extensions include:
 
-Users can select delivery characteristics and estimate risk levels.
-
-The simulator includes:
-
-- Risk score calculation
-- Fraud risk classification
-- Risk gauge visualization
-- Risk contribution breakdown
-- Top risk drivers
-
-App link:
-
-https://delivery-fraud-risk-score-simulator-walmart.streamlit.app/
+- Obtain confirmed fraud labels for supervised learning.
+- Incorporate more detailed product-level information.
+- Improve delivery and operational data granularity.
+- Evaluate additional predictive features and modelling techniques.
+- Validate model performance against real operational outcomes.
+- Assess business value, false-positive rates, and investigation workload.
 
 ---
 
 ## 📦 Project Deliverables
 
 ### 📄 Technical Report  
-Full analytical workflow implemented in Python  
+Comprehensive PDF document covering the full Machine Learning workflow, methodology, experiments, results, and conclusions.
 
 ### 📊 Executive Presentation  
-Business insights and recommendations for stakeholders  
+PowerPoint presentation summarising the business context, project evolution, feature engineering, synthetic target, model experiments, and final recommendations.
 
-### 📈 Interactive Dashboard  
-Operational risk monitoring (Power BI / Looker Studio)  
-
-### 🤖 Fraud Risk Simulator  
-Streamlit application to estimate delivery risk based on input attributes  
+### 💻 Jupyter Notebook
+Complete Python implementation of data preparation, feature engineering, EDA, synthetic target creation, Model A, Model B, and model evaluation.
 
 ---
 
 ## 🛠️ Tools Used
 
-- Python  
-- Pandas  
-- Scikit-learn  
-- Matplotlib / Seaborn  
-- Power BI / Looker Studio  
-- Streamlit  
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- LightGBM
+- Boruta
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+- Git / GitHub
 
 ---
 
@@ -213,38 +260,40 @@ Streamlit application to estimate delivery risk based on input attributes
 Walmart-Delivery-Fraud-Prediction/
 │
 ├── README.md
+├── LICENSE
+│
+├── datasets/
+│   ├── df_customers_4.csv
+│   ├── df_drivers_4.csv
+│   ├── df_final_risk_summary.csv
+│   └── df_merge_ord_miss_prod.csv
+│
+├── documents/
+│
+├── images/
+│   └── Walmart-Delivery-Fraud-Prediction.jpg
 │
 ├── notebooks/
 │   └── Walmart_Delivery_Fraud_Prediction.ipynb
 │
-├── reports/
-│   ├── Walmart_Delivery_Fraud_Prediction.pdf
-│   └── Walmart_Delivery_Fraud_Prediction_Portfolio_Presentation.pdf
+├── presentation/
+│   └── Walmart_Delivery_Fraud_Prediction_Portfolio_Presentation.pptx
 │
-├── src/
-│   └── scripts/          (se houver scripts finais)
+├── report/
+│   └── Walmart_Delivery_Fraud_Prediction.pdf
 │
-└── images/
-    ├── project_overview.png
-    ├── model_comparison.png
-    └── feature_importance.png
+└── scripts/
+    └── Walmart_Delivery_Fraud_Prediction.py
 ```
 
 ---
 
-# 🚀 Future Improvements
-
-Possible extensions include:
-
-- Machine learning fraud classification models
-- real-time monitoring dashboards
-- anomaly detection for driver behavior
-- integration with operational risk monitoring systems
-
 # 🔗 Related Project: Machine Learning Detection
 
-This project builds upon the previous Walmart Delivery Fraud Detection — Fraud Risk Score Framework project, where exploratory data analysis and a statistical risk prioritisation framework were developed.
+This project builds upon the previous** Walmart Delivery Fraud Detection — Fraud Risk Score Framework** project.
 
-The current project evaluates Machine Learning as a complementary approach, comparing its predictive capability against the previously developed framework.
+The previous project focused on Exploratory Data Analysis, Hypothesis Testing, and the development of a statistical framework to identify and prioritise operational risk.
 
-Previous project: Walmart Delivery Fraud Detection
+The current project extends this work by evaluating whether Machine Learning algorithms can learn relationships and interactions between multiple features and provide useful predictive capability.
+
+👉 **Explore the Walmart Delivery Fraud Detection — Fraud Risk Framework**
