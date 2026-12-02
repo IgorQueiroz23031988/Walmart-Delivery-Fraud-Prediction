@@ -117,7 +117,7 @@ The findings supported feature understanding, model preparation, and feature sel
 
 ---
 
-## ⚙️Feature Engineering
+## ⚙️ Feature Engineering
 
 New attributes were created from the original dataset to support Machine Learning, including:
 
@@ -205,7 +205,7 @@ However, the current models should not be considered validated fraud detection s
 
 ---
 
-# 🚀 Future Improvements
+## 🚀 Future Improvements
 
 Possible extensions include:
 
@@ -288,12 +288,12 @@ Walmart-Delivery-Fraud-Prediction/
 
 ---
 
-# 🔗 Related Project: Machine Learning Detection
+## 🔗 Related Project: Machine Learning Detection
 
-This project builds upon the previous** Walmart Delivery Fraud Detection — Fraud Risk Score Framework** project.
+This project builds upon the previous **Walmart Delivery Fraud Detection — Fraud Risk Score Framework** project.
 
 The previous project focused on Exploratory Data Analysis, Hypothesis Testing, and the development of a statistical framework to identify and prioritise operational risk.
 
 The current project extends this work by evaluating whether Machine Learning algorithms can learn relationships and interactions between multiple features and provide useful predictive capability.
 
-👉 👉 [**Explore the Walmart Delivery Fraud Detection — Fraud Risk Framework**](https://github.com/IgorQueiroz23031988/Walmart-Delivery-Fraud-Detection)
+👉 [**Explore the Walmart Delivery Fraud Detection — Fraud Risk Framework**](https://github.com/IgorQueiroz23031988/Walmart-Delivery-Fraud-Detection)
