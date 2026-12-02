@@ -5,7 +5,7 @@
 
 # 🚚 Walmart Delivery Fraud Risk Prediction
 
-![Fraud Risk Analysis](images/Walmart%20-%20Deliery%20Risk%2Fraud%20in%20Prediction.png)
+![Walmart Delivery Fraud Prediction](images/Walmart-Delivery-Fraud-Prediction.jpg)
 
 ## 📌 Project Overview
 
@@ -296,4 +296,4 @@ The previous project focused on Exploratory Data Analysis, Hypothesis Testing, a
 
 The current project extends this work by evaluating whether Machine Learning algorithms can learn relationships and interactions between multiple features and provide useful predictive capability.
 
-👉 **Explore the Walmart Delivery Fraud Detection — Fraud Risk Framework**
+👉 👉 [**Explore the Walmart Delivery Fraud Detection — Fraud Risk Framework**](https://github.com/IgorQueiroz23031988/Walmart-Delivery-Fraud-Detection)
